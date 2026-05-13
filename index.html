@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Quiz de Treinamento para a Prova Teórica do DETRAN</title>
+<script src="questions.js"></script>
+<style>body{font-family:Arial;margin:20px;} .card{border:1px solid #ccc;padding:15px;margin:10px;border-radius:8px;} img{width:120px;}</style>
+</head>
+<body>
+<h1>Quiz de Treinamento para a Prova Teórica do DETRAN</h1>
+<div id="quiz"></div>
+<script>
+function render(){
+ const q=questions;
+ let html='';
+ q.forEach((qst,i)=>{
+  html+=`<div class='card'><img src='${qst.image}'/><p>${qst.text}</p>`;
+  qst.options.forEach((op,ix)=>{
+    html+=`<button onclick='check(${i},${ix},this)'>${op}</button><br>`;
+  });
+  html+=`<p id='exp${i}'></p></div>`;
+ });
+ document.querySelector('#quiz').innerHTML=html;
+}
+function check(i,ix,btn){
+ const q=questions[i];
+ const exp=document.getElementById('exp'+i);
+ if(ix===q.answer){exp.innerHTML='<span style=color:green>Correto!</span> '+q.explanation;}
+ else{exp.innerHTML='<span style=color:red>Errado!</span> '+q.explanation;}
+}
+render();
+</script>
+</body>
+</html>
